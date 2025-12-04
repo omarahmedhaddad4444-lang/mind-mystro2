@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خوذة TheBapt - التحكم العصبي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c1a2d 0%, #1a365d 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            border-bottom: 2px solid #2d3748;
+        }
+        
+        h1 {
+            color: #63b3ed;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(99, 179, 237, 0.3);
+        }
+        
+        .subtitle {
+            color: #a0aec0;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .helmet-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+            margin-bottom: 50px;
+        }
+        
+        .helmet-visual {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            background: #1e293b;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .helmet-title {
+            font-size: 2.2rem;
+            color: #63b3ed;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+        
+        .helmet-graphic {
+            position: relative;
+            height: 300px;
+            margin-bottom: 30px;
+        }
+        
+        .helmet-base {
+            position: absolute;
+            width: 250px;
+            height: 200px;
+            background: #2d3748;
+            border-radius: 50% 50% 40% 40%;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.7);
+        }
+        
+        .helmet-band {
+            position: absolute;
+            width: 280px;
+            height: 60px;
+            background: #4a5568;
+            border-radius: 30px;
+            left: 50%;
+            top: 60%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .helmet-sensor {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #4299e1;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(66, 153, 225, 0.7);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .helmet-sensor:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 25px rgba(66, 153, 225, 1);
+        }
+        
+        .sensor-front {
+            top: 30%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .sensor-left {
+            top: 50%;
+            left: 25%;
+        }
+        
+        .sensor-right {
+            top: 50%;
+            left: 75%;
+        }
+        
+        .sensor-back {
+            top: 70%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .helmet-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+        
+        .stat {
+            text-align: center;
+            padding: 15px;
+            background: #2d3748;
+            border-radius: 10px;
+            min-width: 120px;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #68d391;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #a0aec0;
+            margin-top: 5px;
+        }
+        
+        .explanation {
+            flex: 1;
+            min-width: 300px;
+            max-width: 600px;
+        }
+        
+        .section-title {
+            color: #63b3ed;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #4a5568;
+        }
+        
+        .parts-list {
+            list-style-type: none;
+            margin-bottom: 30px;
+        }
+        
+        .part-item {
+            background: #2d3748;
+            margin-bottom: 15px;
+            padding: 20px;
+            border-radius: 10px;
+            border-right: 5px solid #4299e1;
+            transition: transform 0.3s;
+        }
+        
+        .part-item:hover {
+            transform: translateX(-10px);
+        }
+        
+        .part-title {
+            color: #63b3ed;
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .part-title i {
+            margin-left: 10px;
+        }
+        
+        .part-desc {
+            color: #cbd5e0;
+            line-height: 1.6;
+        }
+        
+        .benefits {
+            background: rgba(45, 55, 72, 0.7);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .benefit {
+            background: #1a202c;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .benefit:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .benefit i {
+            font-size: 2.5rem;
+            color: #68d391;
+            margin-bottom: 15px;
+        }
+        
+        .benefit h4 {
+            color: #e2e8f0;
+            margin-bottom: 10px;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .control-btn {
+            padding: 15px 30px;
+            background: #4299e1;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        
+        .control-btn:hover {
+            background: #3182ce;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(66, 153, 225, 0.4);
+        }
+        
+        .control-btn i {
+            margin-left: 10px;
+        }
+        
+        .status-message {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(45, 55, 72, 0.7);
+            border-radius: 10px;
+            font-size: 1.2rem;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .active {
+            color: #68d391;
+            font-weight: bold;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #a0aec0;
+            border-top: 1px solid #2d3748;
+        }
+        
+        @media (max-width: 768px) {
+            .helmet-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .helmet-visual, .explanation {
+                width: 100%;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-brain"></i> خوذة TheBapt</h1>
+            <p class="subtitle">نظام التحكم العصبي المتطور للواجهة بين الدماغ والحاسوب (BCI)</p>
+        </header>
+        
+        <div class="helmet-container">
+            <div class="helmet-visual">
+                <h2 class="helmet-title">THEBAPT ACTIVE</h2>
+                
+                <div class="helmet-graphic">
+                    <div class="helmet-base"></div>
+                    <div class="helmet-band"></div>
+                    
+                    <!-- أجهزة الاستشعار -->
+                    <div class="helmet-sensor sensor-front" id="sensor-front" data-part="المستشعر الجبهي">
+                        <span>F</span>
+                    </div>
+                    <div class="helmet-sensor sensor-left" id="sensor-left" data-part="المستشعر الأيسر">
+                        <span>L</span>
+                    </div>
+                    <div class="helmet-sensor sensor-right" id="sensor-right" data-part="المستشعر الأيمن">
+                        <span>R</span>
+                    </div>
+                    <div class="helmet-sensor sensor-back" id="sensor-back" data-part="المستشعر الخلفي">
+                        <span>B</span>
+                    </div>
+                </div>
+                
+               <div class="helmet-stats">
+    <img src="prototype.jpg" style="
+        width: 100%;
+        max-width: 500px;
+        height: auto;
+        display: block;
+        margin: 0 auto;
+        border-radius: 15px;
+        border: 3px solid #64ffda;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+    ">
+</div>
+            </div>
+            
+            <div class="explanation">
+                <h3 class="section-title">مكونات الخوذة ووظائفها</h3>
+                
+                <ul class="parts-list">
+                    <li class="part-item" id="part-frontal">
+                        <div class="part-title"><i class="fas fa-wave-square"></i> المستشعر الجبهي (Frontal Sensor)</div>
+                        <p class="part-desc">يقرأ الإشارات العصبية من الفص الجبهي المسؤول عن اتخاذ القرار، التخطيط، والتحكم المعرفي. يستخدم لتحريك الأشياء في الألعاب أو التطبيقات.</p>
+                    </li>
+                    <li class="part-item" id="part-temporal">
+                        <div class="part-title"><i class="fas fa-head-side-brain"></i> المستشعران الجانبيان (Temporal Sensors)</div>
+                        <p class="part-desc">يقعان على الجانبين الأيمن والأيسر لقراءة إشارات الفص الصدغي المسؤول عن الذاكرة والمعالجة السمعية. يساعدان في التحكم الصوتي والتعرف على الأصوات.</p>
+                    </li>
+                    <li class="part-item" id="part-occipital">
+                        <div class="part-title"><i class="fas fa-eye"></i> المستشعر الخلفي (Occipital Sensor)</div>
+                        <p class="part-desc">يقرأ إشارات الفص القذالي المسؤول عن المعالجة البصرية. يستخدم للتحكم في الواجهات المرئية وتتبع حركة العين.</p>
+                    </li>
+                    <li class="part-item" id="part-processor">
+                        <div class="part-title"><i class="fas fa-microchip"></i> معالج الإشارات العصبية (Neural Processor)</div>
+                        <p class="part-desc">يقوم بتحويل الإشارات العصبية إلى أوامر رقمية يفهمها الحاسوب باستخدام خوارزميات الذكاء الاصطناعي.</p>
+                    </li>
+                    <li class="part-item" id="part-feedback">
+                        <div class="part-title"><i class="fas fa-vibrate"></i> نظام التغذية الراجعة (Haptic Feedback)</div>
+                        <p class="part-desc">يوفر اهتزازات خفيفة لإعلام المستخدم بنجاح تنفيذ الأوامر أو تغيير الحالة، مما يعزز التفاعل مع الجهاز.</p>
+                    </li>
+                </ul>
+                
+               
+
+    <script>
+        // عناصر DOM
+        const statusMessage = document.getElementById('status-message');
+        const connectBtn = document.getElementById('connect-btn');
+        const stressBtn = document.getElementById('stress-btn');
+        const gameBtn = document.getElementById('game-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const connectionStat = document.getElementById('connection-stat');
+        const stressStat = document.getElementById('stress-stat');
+        const focusStat = document.getElementById('focus-stat');
+        
+        // المستشعرات
+        const sensors = document.querySelectorAll('.helmet-sensor');
+        
+        // حالات الخوذة
+        let isConnected = false;
+        let isStressReductionActive = false;
+        let isGameModeActive = false;
+        
+        // أحداث المستشعرات
+        sensors.forEach(sensor => {
+            sensor.addEventListener('click', function() {
+                const partName = this.getAttribute('data-part');
+                statusMessage.innerHTML = `<span class="active">${partName}</span>: يتم قراءة الإشارات العصبية من هذه المنطقة وتحليلها لتنفيذ الأوامر.`;
+                
+                // إضافة تأثير ضوئي
+                this.style.boxShadow = '0 0 30px rgba(66, 153, 225, 1)';
+                setTimeout(() => {
+                    this.style.boxShadow = '0 0 15px rgba(66, 153, 225, 0.7)';
+                }, 500);
+            });
+        });
+        
+        // حدث توصيل الخوذة
+        connectBtn.addEventListener('click', function() {
+            if (!isConnected) {
+                // محاكاة عملية التوصيل
+                statusMessage.innerHTML = '<span class="active">جاري الاتصال بالخوذة...</span>';
+                
+                setTimeout(() => {
+                    isConnected = true;
+                    statusMessage.innerHTML = '<span class="active">✓ تم الاتصال بالخوذة بنجاح!</span> قوة الاتصال: 98%';
+                    connectionStat.textContent = '98%';
+                    connectionStat.style.color = '#68d391';
+                    connectBtn.innerHTML = '<i class="fas fa-unplug"></i> فصل الخوذة';
+                    
+                    // تفعيل الأزرار الأخرى
+                    stressBtn.disabled = false;
+                    gameBtn.disabled = false;
+                    stressBtn.style.opacity = '1';
+                    gameBtn.style.opacity = '1';
+                    
+                    // تأثيرات بصرية
+                    sensors.forEach(sensor => {
+                        sensor.style.animation = 'pulse 1.5s infinite';
+                    });
+                }, 1500);
+            } else {
+                // فصل الخوذة
+                isConnected = false;
+                isStressReductionActive = false;
+                isGameModeActive = false;
+                
+                statusMessage.innerHTML = '<span class="active">تم فصل الخوذة.</span> الخوذة في وضع الاستعداد.';
+                connectionStat.textContent = '0%';
+                connectionStat.style.color = '#e2e8f0';
+                stressStat.textContent = '0%';
+                focusStat.textContent = '0%';
+                connectBtn.innerHTML = '<i class="fas fa-plug"></i> توصيل الخوذة';
+                
+                // تعطيل الأزرار
+                stressBtn.disabled = true;
+                gameBtn.disabled = true;
+                stressBtn.style.opacity = '0.7';
+                gameBtn.style.opacity = '0.7';
+                stressBtn.innerHTML = '<i class="fas fa-spa"></i> بدء تقليل التوتر';
+                gameBtn.innerHTML = '<i class="fas fa-joystick"></i> وضع التحكم في الألعاب';
+                
+                // إيقاف التأثيرات
+                sensors.forEach(sensor => {
+                    sensor.style.animation = 'none';
+                });
+            }
+        });
+        
+        // حدث تقليل التوتر
+        stressBtn.addEventListener('click', function() {
+            if (!isConnected) {
+                statusMessage.innerHTML = '<span class="active">يجب توصيل الخوذة أولاً!</span>';
+                return;
+            }
+            
+            if (!isStressReductionActive) {
+                isStressReductionActive = true;
+                isGameModeActive = false;
+                
+                statusMessage.innerHTML = '<span class="active">بدء عملية تقليل التوتر...</span> الخوذة تراقب المؤشرات العصبية وتقدم تمارين استرخاء.';
+                stressBtn.innerHTML = '<i class="fas fa-stop"></i> إيقاف تقليل التوتر';
+                gameBtn.innerHTML = '<i class="fas fa-joystick"></i> وضع التحكم في الألعاب';
+                gameBtn.disabled = false;
+                gameBtn.style.opacity = '1';
+                
+                // محاكاة تحسن الإحصائيات
+                let stressValue = 50;
+                let focusValue = 60;
+                
+                const stressInterval = setInterval(() => {
+                    if (stressValue < 92) stressValue += 2;
+                    if (focusValue < 87) focusValue += 1;
+                    
+                    stressStat.textContent = stressValue + '%';
+                    focusStat.textContent = focusValue + '%';
+                    
+                    if (stressValue >= 92 && focusValue >= 87) {
+                        clearInterval(stressInterval);
+                        statusMessage.innerHTML = '<span class="active">✓ تقليل التوتر مكتمل!</span> تم الوصول إلى حالة الاسترخاء المثلى.';
+                    }
+                }, 300);
+                
+                // حفظ المؤقت للتخلص منه لاحقاً
+                stressBtn.dataset.intervalId = stressInterval;
+            } else {
+                // إيقاف تقليل التوتر
+                isStressReductionActive = false;
+                statusMessage.innerHTML = '<span class="active">تم إيقاف عملية تقليل التوتر.</span>';
+                stressBtn.innerHTML = '<i class="fas fa-spa"></i> بدء تقليل التوتر';
+                
+                // إيقاف المؤقت
+                if (stressBtn.dataset.intervalId) {
+                    clearInterval(parseInt(stressBtn.dataset.intervalId));
+                }
+            }
+        });
+        
+        // حدث وضع الألعاب
+        gameBtn.addEventListener('click', function() {
+            if (!isConnected) {
+                statusMessage.innerHTML = '<span class="active">يجب توصيل الخوذة أولاً!</span>';
+                return;
+            }
+            
+            if (!isGameModeActive) {
+                isGameModeActive = true;
+                isStressReductionActive = false;
+                
+                statusMessage.innerHTML = '<span class="active">تفعيل وضع التحكم في الألعاب...</span> يمكنك الآن التحكم في الألعاب باستخدام الإشارات العصبية.';
+                gameBtn.innerHTML = '<i class="fas fa-stop"></i> إيقاف وضع الألعاب';
+                stressBtn.innerHTML = '<i class="fas fa-spa"></i> بدء تقليل التوتر';
+                stressBtn.disabled = false;
+                stressBtn.style.opacity = '1';
+                
+                // إيقاف أي مؤقتات لبرنامج تقليل التوتر
+                if (stressBtn.dataset.intervalId) {
+                    clearInterval(parseInt(stressBtn.dataset.intervalId));
+                }
+                
+                // تحديث الإحصائيات لوضع الألعاب
+                stressStat.textContent = '76%';
+                focusStat.textContent = '94%';
+                
+                // تأثيرات بصرية للمستشعرات
+                sensors.forEach(sensor => {
+                    sensor.style.animation = 'colorChange 2s infinite alternate';
+                });
+            } else {
+                // إيقاف وضع الألعاب
+                isGameModeActive = false;
+                statusMessage.innerHTML = '<span class="active">تم إيقاف وضع التحكم في الألعاب.</span>';
+                gameBtn.innerHTML = '<i class="fas fa-joystick"></i> وضع التحكم في الألعاب';
+                
+                // إعادة التأثيرات إلى وضعها الطبيعي
+                sensors.forEach(sensor => {
+                    sensor.style.animation = 'pulse 1.5s infinite';
+                });
+            }
+        });
+        
+        // حدث إعادة الضبط
+        resetBtn.addEventListener('click', function() {
+            // إعادة تعيين كل شيء
+            isConnected = false;
+            isStressReductionActive = false;
+            isGameModeActive = false;
+            
+            statusMessage.innerHTML = '<span class="active">تم إعادة ضبط النظام.</span> الخوذة في وضع الاستعداد.';
+            connectionStat.textContent = '98%';
+            stressStat.textContent = '92%';
+            focusStat.textContent = '87%';
+            
+            // إعادة تعيين الألوان
+            connectionStat.style.color = '#68d391';
+            stressStat.style.color = '#68d391';
+            focusStat.style.color = '#68d391';
+            
+            // إعادة تعيين الأزرار
+            connectBtn.innerHTML = '<i class="fas fa-plug"></i> توصيل الخوذة';
+            stressBtn.innerHTML = '<i class="fas fa-spa"></i> بدء تقليل التوتر';
+            gameBtn.innerHTML = '<i class="fas fa-joystick"></i> وضع التحكم في الألعاب';
+            
+            // تعطيل الأزرار
+            stressBtn.disabled = true;
+            gameBtn.disabled = true;
+            stressBtn.style.opacity = '0.7';
+            gameBtn.style.opacity = '0.7';
+            
+            // إيقاف جميع المؤقتات
+            if (stressBtn.dataset.intervalId) {
+                clearInterval(parseInt(stressBtn.dataset.intervalId));
+            }
+            
+            // إزالة التأثيرات
+            sensors.forEach(sensor => {
+                sensor.style.animation = 'none';
+            });
+        });
+        
+        // إضافة أنماط CSS للرسوم المتحركة
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes pulse {
+                0% { box-shadow: 0 0 15px rgba(66, 153, 225, 0.7); }
+                50% { box-shadow: 0 0 25px rgba(66, 153, 225, 1); }
+                100% { box-shadow: 0 0 15px rgba(66, 153, 225, 0.7); }
+            }
+            
+            @keyframes colorChange {
+                0% { background-color: #4299e1; }
+                50% { background-color: #805ad5; }
+                100% { background-color: #4299e1; }
+            }
+            
+            .helmet-sensor {
+                animation: none;
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // تعطيل أزرار التحكم في البداية
+        stressBtn.disabled = true;
+        gameBtn.disabled = true;
+        stressBtn.style.opacity = '0.7';
+        gameBtn.style.opacity = '0.7';
+    </script>
+</body>
+</html>
